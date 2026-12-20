@@ -1,14 +1,234 @@
-<!DOCTYPE html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Groq Chat</title>
-    <script type="module" crossorigin src="./assets/index-C8Q0r-zO.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CQ1uGQwk.css">
-  </head>
-  <body class="bg-[#212121]">
-    <div id="root"></div>
-  </body>
+<!doctype html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Julián Muñoz · Software para operaciones reales: IA, datos y automatización</title>
+  <meta name="description" content="Ingeniero industrial que construye software para operaciones reales: agentes de IA, integraciones, visión por computadora y datos. Portfolio de proyectos." />
+  <meta property="og:title" content="Julián Muñoz · IA, datos y automatización" />
+  <meta property="og:description" content="Agentes de IA, integraciones, visión por computadora y datos, con métricas y demos." />
+  <meta property="og:image" content="https://julianmmz.github.io/img/copiloto.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="logo" href="#top">Julián Muñoz</a>
+      <nav>
+        <a href="#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+        <a href="#como"><span lang="es">Cómo trabajo</span><span lang="en">How I work</span></a>
+        <a href="#experiencia"><span lang="es">Experiencia</span><span lang="en">Experience</span></a>
+        <button id="lang" class="lang" aria-label="Cambiar idioma / Switch language">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <p class="kicker"><span lang="es">Rosario, Argentina · remoto</span><span lang="en">Rosario, Argentina · remote</span></p>
+      <h1>
+        <span lang="es">Llevo procesos reales a software que la gente usa.</span>
+        <span lang="en">I turn real-world operations into software people actually use.</span>
+      </h1>
+      <p class="lead">
+        <span lang="es">Ingeniero industrial con 5 años automatizando operaciones en el agro. Hoy construyo agentes de IA, integraciones con sistemas existentes, visión por computadora y productos de datos: con evaluación, tests y demos que se pueden probar.</span>
+        <span lang="en">Industrial engineer with 5 years automating operations in agribusiness. I build AI agents, integrations with existing systems, computer vision and data products — evaluated, tested, and with demos you can try.</span>
+      </p>
+      <div class="cta">
+        <a class="btn" href="#proyectos"><span lang="es">Ver proyectos</span><span lang="en">See projects</span></a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/mzjulian/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/Julianmmz" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+    <section id="proyectos" class="wrap">
+      <h2><span lang="es">Proyectos destacados</span><span lang="en">Featured projects</span></h2>
+
+      <article class="proj">
+        <img src="img/copiloto.jpg" alt="Panel del administrador del Copiloto de Consorcios" loading="lazy" />
+        <div class="proj-body">
+          <p class="tag">IA · <span lang="es">Agentes · Integraciones</span><span lang="en">Agents · Integrations</span></p>
+          <h3>Copiloto de Consorcios</h3>
+          <p>
+            <span lang="es">Agente de backoffice para administraciones de consorcios. Lee facturas de proveedores, liquida expensas, concilia el banco, cobra por Mercado Pago y WhatsApp, y a fin de mes dice qué falta para cerrar. La IA lee y desempata; la plata la calcula código determinista y auditable.</span>
+            <span lang="en">Back-office agent for property-management firms. It reads supplier invoices, computes monthly fees, reconciles the bank, collects through Mercado Pago and WhatsApp, and reports what is missing to close the month. AI reads and breaks ties; money is computed by deterministic, auditable code.</span>
+          </p>
+          <ul class="metrics">
+            <li><b>13/13</b> <span lang="es">facturas leídas sin errores</span><span lang="en">invoices read without errors</span></li>
+            <li><b>18/19</b> <span lang="es">cobros identificados solos</span><span lang="en">payments matched automatically</span></li>
+            <li><b>82</b> tests · CI · evals</li>
+          </ul>
+          <p class="stack">Python · FastAPI · LLM + Pydantic · WhatsApp · Mercado Pago · MCP</p>
+          <p class="links"><a href="https://copiloto-consorcios.onrender.com" target="_blank" rel="noopener">Demo</a><a href="https://github.com/Julianmmz/copiloto-consorcios" target="_blank" rel="noopener"><span lang="es">Código</span><span lang="en">Code</span></a></p>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-visual code">
+<pre>agente ─► RAG (por rol) ─► documentos
+   │
+   ├─► MCP ─► adaptador ─► ERP legacy (OAuth2)
+   │
+   └─► <b>aprobación humana</b> ─► escritura
+
+WhatsApp ─► webhook ─► cola ─► agente</pre>
+        </div>
+        <div class="proj-body">
+          <p class="tag">Forward Deployed Engineering</p>
+          <h3><span lang="es">Carga asistida de facturas</span><span lang="en">Assisted invoice entry</span></h3>
+          <p>
+            <span lang="es">Un caso completo de despliegue en un cliente: motor LLM con salida validada, RAG con permisos por rol y fuentes citadas, agente LangGraph que consulta y escribe en un ERP <i>legacy</i> solo con aprobación humana, y canal de WhatsApp. Proyecto integrador del curso de Forward Deployed Engineer.</span>
+            <span lang="en">An end-to-end customer deployment: an LLM engine with validated output, role-based RAG with citations, a LangGraph agent that reads from and writes to a legacy ERP only with human approval, and a WhatsApp channel. Capstone of a Forward Deployed Engineer course.</span>
+          </p>
+          <ul class="metrics">
+            <li><b>5/5</b> <span lang="es">salidas válidas</span><span lang="en">valid outputs</span></li>
+            <li><b>US$ 0,0013</b> <span lang="es">por factura</span><span lang="en">per invoice</span></li>
+            <li><b>8/8</b> <span lang="es">documento correcto (RAG), 0 fugas</span><span lang="en">correct document (RAG), 0 leaks</span></li>
+          </ul>
+          <p class="stack">Python · LangGraph · RAG <span lang="es">híbrido</span><span lang="en">hybrid</span> · MCP · OAuth2 · Webhooks</p>
+          <p class="links"><a href="https://github.com/Julianmmz/fde-carga-facturas" target="_blank" rel="noopener"><span lang="es">Código</span><span lang="en">Code</span></a></p>
+        </div>
+      </article>
+
+      <article class="proj">
+        <img src="img/garage.jpg" alt="Panel del turno del control de patentes" loading="lazy" />
+        <div class="proj-body">
+          <p class="tag"><span lang="es">Visión por computadora</span><span lang="en">Computer vision</span></p>
+          <h3><span lang="es">Control de patentes para un garage</span><span lang="en">License-plate control for a parking garage</span></h3>
+          <p>
+            <span lang="es">Lee las patentes en la entrada y la salida, arma cada estadía y la cruza con lo cobrado en caja. Al final del turno muestra quién salió sin pagar, a quién se le cobró de menos y cuándo la cámara estuvo tapada, con la foto que lo respalda.</span>
+            <span lang="en">Reads plates at the entrance and exit, rebuilds every stay and reconciles it with the cash register. At the end of each shift it flags who left without paying, who was undercharged and when the camera was blocked — with the photo as evidence.</span>
+          </p>
+          <ul class="metrics">
+            <li><b>YOLOv9 + OCR</b> <span lang="es">en CPU</span><span lang="en">on CPU</span></li>
+            <li><span lang="es">Votación entre cuadros</span><span lang="en">Multi-frame voting</span></li>
+            <li><span lang="es">Cámaras RTSP en vivo</span><span lang="en">Live RTSP cameras</span></li>
+          </ul>
+          <p class="stack">Python · ONNX · FastAPI · Docker · pytest</p>
+          <p class="links"><a href="https://github.com/Julianmmz/garage-patentes" target="_blank" rel="noopener"><span lang="es">Código</span><span lang="en">Code</span></a></p>
+        </div>
+      </article>
+
+      <article class="proj">
+        <img src="img/rio.jpg" alt="Buques atracados y fondeados en el Gran Rosario" loading="lazy" />
+        <div class="proj-body">
+          <p class="tag"><span lang="es">Datos en tiempo real · Logística</span><span lang="en">Real-time data · Logistics</span></p>
+          <h3>Río Rosario</h3>
+          <p>
+            <span lang="es">Qué buques cargan, esperan y se van de los puertos del Gran Rosario, por donde sale buena parte de la exportación de granos del país, y cómo está el Paraná. Datos AIS propios y altura del río desde 1900, sin servidores.</span>
+            <span lang="en">Which ships load, wait and leave the Greater Rosario ports — the main outlet for Argentina's grain exports — and how the Paraná river is doing. Own AIS data collection and river levels since 1900, fully serverless.</span>
+          </p>
+          <ul class="metrics">
+            <li><span lang="es">Recolección cada</span><span lang="en">Collected every</span> <b>10 min</b></li>
+            <li><b>900+</b> <span lang="es">corridas automáticas</span><span lang="en">automated runs</span></li>
+          </ul>
+          <p class="stack">Python · GitHub Actions · AIS · MapLibre</p>
+          <p class="links"><a href="https://julianmmz.github.io/rio-rosario/" target="_blank" rel="noopener"><span lang="es">Ver sitio</span><span lang="en">Live site</span></a><a href="https://github.com/Julianmmz/rio-rosario" target="_blank" rel="noopener"><span lang="es">Código</span><span lang="en">Code</span></a></p>
+        </div>
+      </article>
+
+      <article class="proj">
+        <img src="img/ficha.jpg" alt="Pérdida de bosque posterior a 2020 sobre un lote en Salta" loading="lazy" />
+        <div class="proj-body">
+          <p class="tag"><span lang="es">Geoespacial · Agro</span><span lang="en">Geospatial · Agriculture</span></p>
+          <h3><span lang="es">Ficha satelital del lote</span><span lang="en">Satellite field report</span></h3>
+          <p>
+            <span lang="es">Dibujás un lote y obtenés el chequeo de deforestación posterior a 2020 que exige la UE (EUDR), la historia productiva desde 2019 con Sentinel-2, datos de suelo y un informe PDF. Lee del satélite solo los píxeles del lote.</span>
+            <span lang="en">Draw a field and get the post-2020 deforestation check required by the EU (EUDR), its crop history since 2019 from Sentinel-2, soil data and a PDF report. It reads only the field's pixels straight from the cloud.</span>
+          </p>
+          <ul class="metrics">
+            <li><span lang="es">Memoria</span><span lang="en">Memory</span> <b>981 → 268 MB</b></li>
+            <li><span lang="es">Lotes de hasta</span><span lang="en">Fields up to</span> <b>18.000 ha</b></li>
+          </ul>
+          <p class="stack">Python · FastAPI · rasterio/GDAL · Sentinel-2 · MapLibre</p>
+          <p class="links"><a href="https://julianmmz.github.io/ficha-lote/" target="_blank" rel="noopener">Demo</a><a href="https://github.com/Julianmmz/ficha-lote" target="_blank" rel="noopener"><span lang="es">Código</span><span lang="en">Code</span></a></p>
+        </div>
+      </article>
+
+      <article class="proj">
+        <img src="img/cuota.jpg" alt="Comparador de créditos UVA" loading="lazy" />
+        <div class="proj-body">
+          <p class="tag">TypeScript · <span lang="es">Extensión de navegador</span><span lang="en">Browser extension</span></p>
+          <h3>Cuota UVA</h3>
+          <p>
+            <span lang="es">¿Me conviene comprar con un crédito UVA o seguir alquilando? Compara las líneas hipotecarias que informa el BCRA y muestra la cuota, el sueldo y el ahorro necesarios. Una extensión lo muestra arriba de cada aviso de Zonaprop.</span>
+            <span lang="en">Should I buy with an inflation-indexed mortgage or keep renting? It compares the mortgage lines reported by the Central Bank and shows the payment, required income and savings — with a browser extension that displays it on top of each real-estate listing.</span>
+          </p>
+          <ul class="metrics">
+            <li><b>~200</b> <span lang="es">líneas de</span><span lang="en">lines from</span> <b>~26</b> <span lang="es">bancos</span><span lang="en">banks</span></li>
+            <li><span lang="es">Núcleo de cálculo con tests</span><span lang="en">Tested calculation core</span></li>
+          </ul>
+          <p class="stack">TypeScript · React · Vite · Chrome MV3 · Vitest</p>
+          <p class="links"><a href="https://github.com/Julianmmz/cuota-uva" target="_blank" rel="noopener"><span lang="es">Código</span><span lang="en">Code</span></a></p>
+        </div>
+      </article>
+
+      <h3 class="more-title"><span lang="es">Más proyectos de datos</span><span lang="en">More data projects</span></h3>
+      <div class="grid2">
+        <a class="mini" href="https://julianmmz.github.io/violencia-rosario/" target="_blank" rel="noopener">
+          <img src="img/violencia.jpg" alt="Violencia en Rosario" loading="lazy" />
+          <div>
+            <h4><span lang="es">Violencia en Rosario</span><span lang="en">Violence in Rosario</span></h4>
+            <p><span lang="es">Homicidios con datos oficiales en series comparables. Las infografías se leen solas, con controles cruzados: 21 de 23 meses coinciden exactos con el SNIC.</span><span lang="en">Homicide statistics from official sources in comparable series. Infographics are read automatically and cross-checked: 21 of 23 months match the national registry exactly.</span></p>
+          </div>
+        </a>
+        <a class="mini" href="https://julianmmz.github.io/mibici-pronostico/" target="_blank" rel="noopener">
+          <div class="mini-visual">🚲</div>
+          <div>
+            <h4>Mi Bici Pronóstico</h4>
+            <p><span lang="es">¿Va a haber bici cuando llegue a la estación? Datos abiertos GBFS recolectados cada 5 minutos, día típico por estación y pronóstico evaluado.</span><span lang="en">Will there be a bike when I get to the station? Open GBFS data collected every 5 minutes, typical-day profiles per station and an evaluated forecast.</span></p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="como" class="band">
+      <div class="wrap">
+        <h2><span lang="es">Cómo trabajo</span><span lang="en">How I work</span></h2>
+        <div class="grid4">
+          <div><span class="n">1</span><h4><span lang="es">Relevar</span><span lang="en">Discover</span></h4><p><span lang="es">Entiendo el proceso con quien lo opera: dónde se pierde tiempo, plata o información.</span><span lang="en">I map the process with the people who run it: where time, money or information gets lost.</span></p></div>
+          <div><span class="n">2</span><h4><span lang="es">Construir</span><span lang="en">Build</span></h4><p><span lang="es">IA donde aporta, código determinista donde tiene que ser exacto, integrado a los sistemas que ya existen.</span><span lang="en">AI where it adds value, deterministic code where it must be exact — integrated with existing systems.</span></p></div>
+          <div><span class="n">3</span><h4><span lang="es">Medir</span><span lang="en">Measure</span></h4><p><span lang="es">Evaluaciones con casos reales, costo y latencia. Si no se mide, no se sabe si funciona.</span><span lang="en">Evals on real cases, cost and latency. If it isn't measured, you don't know it works.</span></p></div>
+          <div><span class="n">4</span><h4><span lang="es">Adoptar</span><span lang="en">Adopt</span></h4><p><span lang="es">Capacito, acompaño y ajusto hasta que la herramienta se usa todos los días.</span><span lang="en">I train, support and iterate until the tool is part of daily work.</span></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencia" class="wrap">
+      <h2><span lang="es">Experiencia</span><span lang="en">Experience</span></h2>
+      <ol class="timeline">
+        <li>
+          <p class="when">2022 – <span lang="es">hoy</span><span lang="en">present</span></p>
+          <h4>MacroAgro · <span lang="es">Analista de Datos y Automatización</span><span lang="en">Data & Automation Analyst</span></h4>
+          <p><span lang="es">Automatización de procesos administrativos, logísticos y comerciales que ahorraron miles de horas, reporting intercompañía diario y migración de procesos legacy a flujos integrados por APIs.</span><span lang="en">Automated administrative, logistics and sales processes saving thousands of hours, built daily inter-company reporting and migrated legacy processes to API-integrated workflows.</span></p>
+        </li>
+        <li>
+          <p class="when">2021 – 2022</p>
+          <h4>Goldvarg Ingeniería · <span lang="es">Consultor</span><span lang="en">Consultant</span></h4>
+          <p><span lang="es">Bioceres (HB4): herramienta de seguimiento automático de Cartas de Porte Electrónicas. Banco Municipal de Rosario: metodología de selección de procesos para RPA.</span><span lang="en">Bioceres (HB4): automated tracking tool for electronic grain waybills. Banco Municipal de Rosario: process-selection methodology for RPA.</span></p>
+        </li>
+        <li>
+          <p class="when">2018 – 2021</p>
+          <h4><span lang="es">Ingeniería de procesos y administración</span><span lang="en">Process engineering and operations</span></h4>
+          <p><span lang="es">Lean Office, sistematización de procesos y digitalización de cobranzas.</span><span lang="en">Lean Office, process standardization and digitized collections.</span></p>
+        </li>
+      </ol>
+      <p class="edu"><span lang="es">Ingeniería Industrial · FCEIA, Universidad Nacional de Rosario</span><span lang="en">B.Sc. Industrial Engineering · National University of Rosario</span></p>
+    </section>
+
+    <section class="final">
+      <div class="wrap">
+        <h2><span lang="es">¿Hablamos?</span><span lang="en">Let's talk</span></h2>
+        <p><span lang="es">Busco roles de Forward Deployed Engineer, Solutions Engineer o AI Engineer, remotos.</span><span lang="en">Looking for remote Forward Deployed Engineer, Solutions Engineer or AI Engineer roles.</span></p>
+        <div class="cta center">
+          <a class="btn" href="https://www.linkedin.com/in/mzjulian/" target="_blank" rel="noopener"><span lang="es">Escribime por LinkedIn</span><span lang="en">Message me on LinkedIn</span></a>
+          <a class="btn ghost" href="https://github.com/Julianmmz" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">© 2026 Julián Muñoz</footer>
+  <script src="lang.js"></script>
+</body>
 </html>
